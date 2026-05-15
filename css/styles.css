@@ -1,0 +1,698 @@
+:root {
+    --clr-neutral-100: hsl(0, 0%, 100%);
+
+    --clr-primary-100: hsl(219, 30%, 18%);
+    --clr-primary-200: hsl(217, 28%, 15%);
+    --clr-primary-300: hsl(218, 28%, 13%);
+    --clr-primary-400:  hsl(216, 53%, 9%);
+
+    --clr-accent-200:hsl(176, 68%, 64%);
+    --clr-accent-500: hsl(198, 60%, 50%);
+
+    --clr-error-500: hsl(0, 100%, 63%);
+
+    --fs-100: 0.875rem;
+
+    --fw-regular: 400;
+    --fw-bold: 700;
+
+    --ff-primary: "Open Sans", sans-serif;
+    --ff-secondary: "Raleway", sans-serif;
+}
+
+
+/* Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing:border-box;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4 {
+  line-height: 1;
+  text-wrap: balance;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  padding: 0;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  background-color: var(--clr-primary-200);
+  font-family: var(--ff-primary);
+}
+
+/* Utility Classes */
+
+.flow-content > * + * {
+  margin-top:  var(--flow-spacer, 1rem);
+}  /* Selects every direct child of my flow except the first one */
+
+.flex-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, 1rem);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-family: var(--ff-secondary);
+  position: fixed;
+  top: 0;
+  padding-top: 0.5rem;
+  z-index: 1000;
+ 
+}
+
+.nav-logo {
+  max-width: 25%;
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.8rem;
+  margin-left: 1rem;
+}
+
+.nav-list li {
+  font-size: 0.7rem;
+  font-weight: var(--fw-regular);
+  color: var(--clr-neutral-100);
+}
+
+@media(min-width:40rem) {
+  nav {
+    position: static;
+    gap: 55rem;
+    padding-top: 2rem;
+    position: fixed;
+    margin-left: 4rem;
+  }
+
+  .nav-logo {
+    max-width: 8%;
+  }
+
+  .nav-list {
+    gap: 1.5rem;
+  }
+}
+
+
+.intro-flow {
+  text-align: center;
+  margin-top: 4rem;
+  background-color: var(--clr-primary-300);
+}
+
+@media(min-width:40rem) {
+  .intro-flow {
+    position: relative;
+    min-height: 100vh;
+    text-align: center;
+  }
+}
+
+.intro-content {
+  background-color: var(--clr-primary-300);
+  position: relative;
+  top: -1rem;
+  padding: 0 2rem;
+  padding-bottom: 5rem;
+  
+}
+
+ .intro-content p {
+  color: hsl(225, 10%, 84%);
+ }
+
+@media(min-width:40rem) {
+  .intro-content {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    max-width: 90%;
+    margin-top: 2rem;
+  }
+
+    .intro-content h1 {
+      font-size: 2.5rem;
+      max-width: 40rem;
+      line-height: 3rem;
+    }
+
+  .intro-content p {
+    margin: 0 auto;
+    font-size: 1rem;
+     margin-top: 1.5rem;
+     max-width: 34rem;
+  }
+}
+
+.intro-top {
+    background:  var(--clr-primary-200) url("../images/bg-curvy-mobile.svg") bottom center no-repeat;
+    padding-bottom: 6rem;
+}
+
+@media(min-width:40rem) {
+  .intro-top {
+    background: var(--clr-primary-200) url("../images/bg-curvy-desktop.svg") bottom center no-repeat;
+        padding-bottom: 35rem;
+  }
+}
+
+.intro-illustration {
+  max-width: 90%;
+}
+
+@media(min-width:40rem) {
+  .intro-illustration {
+    margin: 0 auto;
+  }
+}
+
+h1 {
+  color: var(--clr-neutral-100);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+h2 {
+  color: var(--clr-neutral-100);
+}
+
+p {
+  color: var(--clr-neutral-100);
+  font-size: 0.8rem;
+}
+
+.bg-img {
+  position: absolute;
+  z-index: -100;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rem;
+}
+
+.btn {
+  background: linear-gradient(to right, var(--clr-accent-200), var(--clr-accent-500));
+  padding: 0.7rem 4rem;
+  border: none;
+  border-radius: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--clr-neutral-100);
+}
+
+.btn:hover {
+  cursor: pointer;
+  background: hsl(174, 45%, 61%);
+  font-weight: var(--fw-bold);
+}
+
+@media(min-width:40rem) {
+  .btn {
+    margin-top: 1.5rem;
+    padding: 1rem 5rem;
+    font-size: 1rem;
+  }
+}
+
+.features-container {
+  text-align: center;
+  background-color: var(--clr-primary-300);
+  margin-top: 0rem;
+  --gap:5rem;
+  padding-bottom: 8rem;
+}
+
+.feature > img {
+  margin: 0 auto;
+  max-width: 20%;
+}
+
+.feature h2 {
+  font-size: 1rem;
+}
+
+.feature p {
+  max-width: 90%;
+  margin: 0 auto;
+  margin-top: 1rem;
+}
+
+@media(min-width:40rem) {
+  .feature {
+    flex-basis: 100%;
+  }
+}
+
+.row1 {
+  --gap: 5rem;
+}
+
+.row2 {
+  --gap: 5rem
+}
+
+@media(min-width:40rem) {
+  .row1 {
+    flex-direction: row;
+    max-width: 70%;
+    margin: 0 auto;
+  }
+
+  .row2 {
+   flex-direction: row;
+   max-width: 70%;
+   margin: 0 auto;
+  }
+}
+
+.productive {
+  margin-top: 4rem;
+  padding: 0 1rem;
+  text-align: left;
+}
+
+.productive p {
+  color: hsl(225, 10%, 84%);
+  line-height: 1.1rem;
+}
+
+.productive > img {
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.productive-content h2 {
+  font-size: 1rem;
+  margin-top: 3rem;
+}
+
+@media(min-width:40rem) {
+  .productive {
+    margin-top: 0;
+    padding: 5rem;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+  }
+
+    .productive-content p {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+  .productive-content h2 {
+    font-size: 3rem;
+  }
+}
+
+.see-fylo {
+  flex-direction: row;
+  --gap: 0.2rem;
+  text-decoration: underline;
+}
+
+.see-fylo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: hsl(176, 25%, 50%);
+  text-decoration: none;
+  border-bottom: 1px solid hsl(176, 25%, 50%);
+  padding-bottom: 0.25rem;
+}
+
+@media(min-width:40rem) {
+  .see-fylo {
+    font-size: 1rem;
+  }
+}
+
+.see-fylo img {
+ max-width: 15%;
+}
+
+.see-fylo:hover {
+  color: var(--clr-neutral-100);
+  border-color: var(--clr-neutral-100);
+}
+
+.testimonial-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3rem;
+  padding: 0 2rem;
+  padding-bottom: 7rem;
+  position: relative;
+}
+
+.testimonial {
+  background-color: var(--clr-primary-100);
+   padding: 1rem;
+   text-align: left;
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+   position: relative;
+   z-index: 2;
+}
+
+.testimonial-quote {
+  position: absolute;
+  left: 2rem;
+  max-width: 7%;
+  z-index: 1;
+}
+
+.testimonial p {
+  color:  hsl(225, 10%, 84%);
+  font-size: 0.7rem;
+  line-height: 1.1rem;
+}
+
+@media(min-width:40rem) {
+  .testimonial-section {
+    margin-top: 0;
+     flex-direction: row;
+     gap: 2rem;
+     padding: 0 8rem;
+    padding-bottom: 10rem;
+  }
+
+  .testimonial {
+    flex-basis: 100%;
+    padding-top: 2rem;
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+
+  .testimonial-quote {
+    left: 9rem;
+    top: -2rem;
+  }
+}
+
+.founder-profile {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.founder-profile img {
+  max-width: 10%;
+  max-height: 1.5rem;
+  border-radius: 50%;
+}
+
+.founder-id h2 {
+  font-size: 0.7rem;
+}
+
+.founder-id p {
+  font-size: 0.5rem;
+}
+
+
+.sign-up {
+  background-color: var(--clr-primary-100);
+  max-width: 85%;
+  margin: 0 auto;
+  padding: 1.2rem;
+  padding-top: 2rem;
+  text-align: center;
+  border-radius: 0.5rem;
+  position: absolute;
+  z-index: 5;
+  top: 190rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+
+.sign-up h2 {
+  font-size: 1rem;
+}
+
+.sign-up p {
+  color: hsl(225, 10%, 84%);
+}
+
+@media(min-width:40rem){
+  .sign-up {
+    padding: 3rem;
+    padding-top: 2rem;
+    top: 180rem;
+  }
+
+   .sign-up h2 {
+    font-size: 2rem;
+   }
+
+   .sign-up p {
+    margin-bottom: 2rem;
+   }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form input {
+  background-color: var(--clr-neutral-100);
+  border-radius: 5rem;
+  border: none;
+  padding: 0.7rem 2rem;
+}
+
+.form input.error-border {
+  border: 1px solid var(--clr-error-500);
+}
+
+.form-btn {
+  margin-top: 0.8rem;
+  padding: 0.7rem 2rem;
+}
+
+.form input::placeholder {
+  font-size: 0.8rem;
+  color:  hsl(225, 10%, 84%);
+}
+
+.error {
+  text-align: left;
+  margin-left: 1.5rem;
+  font-size: 0.5rem;
+  color: var(--clr-error-500);
+  margin-top: 0.2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+
+@media(min-width:40rem) {
+  .form{
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .form input{
+    padding-right: 10rem;
+  }
+
+  .form-btn {
+    margin-top: 0;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.8rem;
+  }
+
+  .error { 
+    position: absolute;
+    bottom: -0.8rem;
+    left: 1rem;
+  }
+}
+
+footer {
+  background-color: var(--clr-primary-400);
+  color:  hsl(225, 10%, 84%);
+  padding: 1.5rem;
+  padding-top: 12rem;
+}
+
+.fylo > img {
+  max-width: 40%;
+}
+
+.fylo-location {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.fylo-location p {
+  color: hsl(225, 10%, 84%);
+  max-width: 80%;
+}
+
+.fylo-location img {
+  max-width: 10%;
+  max-height: 1rem;
+}
+
+.fylo-contact{
+  margin-top: 1rem;
+}
+
+.fylo-contact img {
+  max-width: 10%;
+  max-height: 1rem;
+}
+
+.fylo-phone {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.fylo-mail {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.about {
+  margin-top: 4rem;
+  font-size: 0.8rem;
+}
+
+.about a:hover {
+  cursor: pointer;
+   color: var(--clr-neutral-100);
+   font-weight: var(--fw-bold);
+}
+
+.about a {
+  text-decoration: none;
+  color: hsl(225, 10%, 84%);
+}
+
+.contact-us {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+}
+
+.contact-us a {
+  text-decoration: none;
+  color: hsl(225, 10%, 84%);
+}
+
+.contact-us a:hover {
+  font-weight: var(--clr-neutral-100);
+  font-weight: var(--fw-bold);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: var(--clr-neutral-100);
+  background-color: var(--clr-primary-400);
+  padding: 0.2rem;
+  border-radius: 50%;
+  border:0.5px solid var(--clr-neutral-100);
+}
+
+.icon:hover {
+  cursor: pointer;
+  fill: var(--clr-accent-200);
+  border: 1px solid var(--clr-accent-200);
+}
+
+@media(min-width:40rem) {
+  footer {
+    display: flex;
+    padding: 6rem;
+    padding-top: 17rem;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .fylo-location {
+    flex-basis: 100%;
+  }
+
+  .fylo-contact {
+   margin-right: 2rem;
+   align-items: start;
+   margin-bottom: 3rem;
+  }
+
+  .about {
+    margin-right: 5rem;
+   
+  }
+
+  .contact-us {
+    margin-right: 10rem;
+  }
+
+  .social-icons {
+    margin-bottom: 7rem;
+  }
+}
+
+
